@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#120f0d">
+<title>امتحان الطب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="haze" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<nav class="nav"><div class="nav-in"><a href="index.html">البيت</a><a href="clinic.html">العيادة</a><a href="reviews.html">التقييمات</a><a href="quiz.html" class="on">الامتحان</a><a href="awards.html">الأوسمة</a><a href="reasons.html">أسباب</a><a href="y1950.html">١٩٥٠</a><a href="journey.html">الرحلة</a><a href="letter.html">الرسالة</a></div></nav>
+<div class="wrap">
+
+  <section class="page-head">
+    <p class="kicker">امتحان الطب</p>
+    <h1>امتحان سريع<br>٤ أسئلة</h1>
+    <p class="lede">مفيش إجابة غلط. فيه إجابات بتقول حاجة عنك أكتر من غيرها.</p>
+  </section>
+<div class="marquee"><div><span>الامتحان مدته غير محدودة · الغش مسموح · النتيجة مش علمية</span><span>الامتحان مدته غير محدودة · الغش مسموح · النتيجة مش علمية</span><span>الامتحان مدته غير محدودة · الغش مسموح · النتيجة مش علمية</span><span>الامتحان مدته غير محدودة · الغش مسموح · النتيجة مش علمية</span></div></div>
+
+  <section class="block reveal" id="quiz">
+    <div class="q" data-q="1">
+      <h3>١. أول حاجة بتعمليها لما حد يقولك «أنا تعبان»؟</h3>
+      <button class="opt" data-p="a">بسأله فين، وبسمعه</button>
+      <button class="opt" data-p="b">بقوله «هتعدي» وأنا ضاحكة</button>
+      <button class="opt" data-p="c">بكتبله كل اللي قاله</button>
+      <button class="opt" data-p="d">بعمله شاي وأنا بفكر</button>
+    </div>
+    <div class="q" data-q="2">
+      <h3>٢. لما الدنيا بتضغط عليكي؟</h3>
+      <button class="opt" data-p="a">بسمع لحد ما أفضى</button>
+      <button class="opt" data-p="b">بضحك وأنا مش مبسوطة</button>
+      <button class="opt" data-p="c">بعمل لستة وأبدأ</button>
+      <button class="opt" data-p="d">بنام، وبعدين أشوف</button>
+    </div>
+    <div class="q" data-q="3">
+      <h3>٣. أهم حاجة في الطب؟</h3>
+      <button class="opt" data-p="a">القلب</button>
+      <button class="opt" data-p="b">الضحكة</button>
+      <button class="opt" data-p="c">الورقة</button>
+      <button class="opt" data-p="d">القهوة</button>
+    </div>
+    <div class="q" data-q="4">
+      <h3>٤. أكتر حاجة بتخوّف الدكتورة ملك؟</h3>
+      <button class="opt" data-p="a">المرضى اللي بيسكتوا</button>
+      <button class="opt" data-p="b">الامتحان اللي لسه</button>
+      <button class="opt" data-p="c">الأبر</button>
+      <button class="opt" data-p="d">الصبح</button>
+    </div>
+    <div class="result" id="result">
+      <h3 id="resTitle">—</h3>
+      <p id="resText">—</p>
+    </div>
+  </section>
+
+  <footer class="reveal">
+    <p class="sign">من مروان</p>
+    <p class="sign-sub">وبس كده</p>
+    <button class="egg" id="egg" type="button">متضغطيش</button>
+  </footer>
+</div>
+<div class="egg-pop" id="eggPop" aria-hidden="true"><span>ميتشيين امك</span></div>
+<script>window.MALAK_QUIZ_RESULTS = {"a": ["دكتورة القلب", "بتسمعي أكتر من ما بتتكلمي، وده أنفع حاجة في الطب وفي الحياة. الناس هتحبك، والمرضى هيثقوا فيكي."], "b": ["دكتورة الضحك", "علاجك الأساسي الضحكة، وبتوزعيها ببلاش. نص اللي هيدخلوا العيادة هيدخلوا عشانك، والباقي عشان يتعالج."], "c": ["دكتورة الورقة", "منظمة، بتكتبي كل حاجة، وبتخططي لكل حاجة. الامتحانات هتخاف منك، ومش هتخافي منها."], "d": ["دكتورة القهوة", "بتشتغلي على البن، وبتخلصي شغل تلاتة. القهوة هتبقى مكتوبة في السيرة الذاتية كخبرة."]};</script>
+<script src="app.js"></script>
+</body>
+</html>
