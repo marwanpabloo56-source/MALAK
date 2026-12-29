@@ -45,6 +45,15 @@
     requestAnimationFrame(draw);
   }
 
+  /* full nav: make sure every page is reachable */
+  var navIn = document.querySelector('.nav-in');
+  if (navIn && !navIn.querySelector('a[href="last.html"]')){
+    var lastLink = document.createElement('a');
+    lastLink.href = 'last.html';
+    lastLink.textContent = 'آخر حاجة';
+    navIn.appendChild(lastLink);
+  }
+
   /* reveal */
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce){
