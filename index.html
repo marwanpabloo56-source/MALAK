@@ -10,70 +10,397 @@
 <title>ملك</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="haze" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
-<nav class="nav"><div class="nav-in"><a href="index.html" class="on">البيت</a><a href="clinic.html">العيادة</a><a href="reviews.html">التقييمات</a><a href="quiz.html">الامتحان</a><a href="awards.html">الأوسمة</a><a href="reasons.html">أسباب</a><a href="y1950.html">١٩٥٠</a><a href="journey.html">الرحلة</a><a href="letter.html">الرسالة</a></div></nav>
-<div class="wrap">
+<div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+<div class="rail" id="rail" aria-hidden="true"></div>
 
-  <section class="hero">
+<main>
+
+<!-- ١ · البيت -->
+<section class="sec hero" id="s-home" data-name="البيت">
+  <div class="wrap">
     <p class="eyebrow">موقع صغير · لشخص واحد بس</p>
     <div class="name-shell"><h1 class="name">ملك</h1><span class="pen" aria-hidden="true"></span></div>
     <p class="hero-line">في حد شايفك<br>حتى في الأيام اللي إنت نفسك<br>مش شايفاها فيها</p>
-    <div class="orn"><i></i><span>✦</span><i></i></div>
-  </section>
+    <div class="orn"><i></i><span class="egg-tap" data-egg="star" data-hint="orn" role="img" aria-label="✦">✦</span><i></i></div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span>انزل</span><b></b></div>
+</section>
+
 <div class="marquee"><div><span>ملك · دكتورة بإذن الله · العيادة مفتوحة ٢٤ ساعة · الدخول بضحكة</span><span>ملك · دكتورة بإذن الله · العيادة مفتوحة ٢٤ ساعة · الدخول بضحكة</span><span>ملك · دكتورة بإذن الله · العيادة مفتوحة ٢٤ ساعة · الدخول بضحكة</span><span>ملك · دكتورة بإذن الله · العيادة مفتوحة ٢٤ ساعة · الدخول بضحكة</span></div></div>
 
-  <section class="block reveal">
-    <span class="label">خدي لفة</span>
-    <h2 class="title">الموقع كله ليكي</h2>
-    <p class="sub">تسع صفحات، كل واحدة فيها حاجة تضحك أو تفرّح. مفيش حاجة مطلوبة منك.</p>
-    <div class="tiles" style="margin-top:18px">
-      <a class="tile" href="clinic.html"><div class="t"><strong>عيادة د. ملك</strong><span>روشتة، تشخيصات، وأعراض جانبية للدوا</span></div><span class="arrow">←</span></a>
-      <a class="tile" href="reviews.html"><div class="t"><strong>تقييمات المرضى</strong><span>مرضى راضيين جدًا. أغلبهم</span></div><span class="arrow">←</span></a>
-      <a class="tile" href="quiz.html"><div class="t"><strong>امتحان الطب</strong><span>٤ أسئلة وهنقولك إنتِ دكتورة إيه</span></div><span class="arrow">←</span></a>
-      <a class="tile" href="awards.html"><div class="t"><strong>شهادات وأوسمة</strong><span>الدبلومة اللي إنتِ مستحقةها من زمان</span></div><span class="arrow">←</span></a>
-      <a class="tile" href="reasons.html"><div class="t"><strong>أسباب إنك عظيمة</strong><span>لستة طويلة، ومش مجاملة</span></div><span class="arrow">←</span></a>
-      <a class="tile" href="y1950.html"><div class="t"><strong>لو كنتِ دكتورة في ١٩٥٠</strong><span>جريدة العيادة، عدد خاص</span></div><span class="arrow">←</span></a>
-      <a class="tile" href="journey.html"><div class="t"><strong>الرحلة</strong><span>خط زمني من أول يوم لحد الدكتوراه</span></div><span class="arrow">←</span></a>
-      <a class="tile" href="letter.html"><div class="t"><strong>رسالة</strong><span>بجدية، وسط كل الهزار ده</span></div><span class="arrow">←</span></a>
-      <a class="tile" href="last.html"><div class="t"><strong>آخر حاجة</strong><span>قبل ما تدخلي من الباب</span></div><span class="arrow">←</span></a>
+<!-- ٢ · الحلم -->
+<section class="sec" id="s-dream" data-name="حلمك">
+  <div class="wrap reveal">
+    <span class="label egg-tap" data-egg="gold">حلمك</span>
+    <h2 class="title up" style="--d:.05s">دكتورة</h2>
+    <p class="up" style="--d:.12s">مش حلم أكبر منك. إنتِ ماشية ناحيته كل يوم، حتى في الأيام اللي حاسة فيها إنك واقفة مكانك.</p>
+    <p class="up" style="--d:.2s">الطريق طويل، وأي حد في الطريق ده بيتعب فيه. بس إنتِ فيه. وده الفرق كله.</p>
+    <p class="up" style="--d:.28s;color:var(--ink);font-size:19px">وأنا شايفك واصلة.</p>
+  </div>
+</section>
+
+<!-- ٣ · الزر -->
+<section class="sec center" id="s-press" data-name="دوسي">
+  <div class="wrap reveal">
+    <span class="label up">كل مرة تدوسي</span>
+    <h2 class="title up" style="--d:.06s;font-size:clamp(30px,9vw,42px)">حاجة صغيرة</h2>
+    <p class="sub up" style="--d:.12s">مفيش ترتيب ولا صح وغلط. دوسي زي ما تحبي.</p>
+    <div class="up" style="--d:.18s;margin-top:26px"><button class="btn" id="btn" type="button">دوسي هنا</button></div>
+    <div class="msg-card up" style="--d:.24s"><p class="msg" id="msg" aria-live="polite">لسه بدري… دوسي.</p></div>
+    <p class="count egg-tap" id="count" data-egg="chat"></p>
+  </div>
+</section>
+
+<!-- ٤ · العيادة -->
+<section class="sec" id="s-clinic" data-name="العيادة">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">عيادة د. ملك</p>
+      <h2 class="up">عيادة مفتوحة<br>٢٤ ساعة</h2>
+      <p class="lede up" style="--d:.1s">الدكتورة بتبدأ الكشف بضحكة، وبتخلصه بكوباية شاي. مفيش مواعيد، مفيش انتظار، ومفيش رسوم.</p>
     </div>
-  </section>
 
-  <hr class="hair">
+    <div class="block reveal">
+      <span class="label up">الروشتة</span>
+      <div class="rx up" style="--d:.08s">
+        <div class="rx-head">
+          <p class="rx-clinic">عيادة د. ملك<br><span style="font-family:'Tajawal',sans-serif;font-size:10.5px;letter-spacing:.14em;color:#8a7863">للقلب والضحك</span></p>
+          <p class="rx-meta">التاريخ: ٢٩ ديسمبر ٢٠٢٦<br>للمريضة: ملك<br>التشخيص: تعبانة شوية، وهتعدي</p>
+        </div>
+        <p class="rx-rp" dir="ltr" style="text-align:right">Rp/</p>
+        <div id="rxRows">
+          <span class="rx-line" data-text="ضحكة ٣ مرات يوميًا بعد الأكل|الجرعة: كاملة، من غير ما تحاسبي"></span>
+          <span class="rx-line" data-text="نوم ٨ ساعات، والموبايل بره الغرفة|الجرعة: كل يوم"></span>
+          <span class="rx-line" data-text="بلاش تفكري في اللي مش بيستاهل|الجرعة: مرة واحدة، وبعدين وقفي خلاص"></span>
+          <span class="rx-line" data-text="شمس ١٠ دقايق الصبح|ولو الدنيا مطرت، استنى لبكرة"></span>
+          <span class="rx-line" data-text="ابعتيلنا أول ما تحسي إنك مش قادرة|الجرعة: مفتوحة، مفيش حد أقصى"></span>
+        </div>
+        <div class="rx-sign">
+          <p class="rx-doc">د. مستقبلك<small>استشاري ضحك وطمأنينة</small></p>
+          <span class="pill-wrap"><span class="rx-pill egg-tap" data-egg="rx" data-hint="none"></span><span class="hint">دوسي هنا ↑</span></span>
+          <div class="stamp">ختم<br>العيادة<br>★</div>
+        </div>
+      </div>
+    </div>
 
-  <section class="block reveal">
-    <span class="label">حلمك</span>
-    <h2 class="title">دكتورة</h2>
-    <p>مش حلم أكبر منك. إنتِ ماشية ناحيته كل يوم، حتى في الأيام اللي حاسة فيها إنك واقفة مكانك.</p>
-    <p>الطريق طويل، وأي حد في الطريق ده بيتعب فيه. بس إنتِ فيه. وده الفرق كله.</p>
-    <p style="color:var(--ink);font-size:18px">وأنا شايفك واصلة.</p>
-  </section>
+    <hr class="hair">
 
-  <hr class="hair">
+    <div class="block reveal">
+      <span class="label up">تشخيصات</span>
+      <h2 class="title up" style="--d:.06s">إيه اللي عندك؟</h2>
+      <p class="sub up" style="--d:.12s">جدول التشخيصات الرسمي للعيادة. دقيق جدًا.</p>
+      <div class="rows" style="margin-top:16px">
+        <div class="row up"><div class="k">الحالة</div><div class="v">«تعبانة من غير سبب»</div><div class="k" style="margin-top:8px">التشخيص</div><div class="v">إرهاق من كتر ما إنتِ شايلة كل حاجة لوحدك</div><div class="k" style="margin-top:8px">العلاج</div><div class="v">ترمي نصهم على حد تاني، وتقولي شكرًا</div></div>
+        <div class="row up"><div class="k">الحالة</div><div class="v">«مش قادرة أذاكر»</div><div class="k" style="margin-top:8px">التشخيص</div><div class="v">الكتاب مفتوح من ساعتين، والشاشة بتقول حاجة تانية خالص</div><div class="k" style="margin-top:8px">العلاج</div><div class="v">اقفلي الموبايل. ده العلاج الوحيد، ومحدش بياخده</div></div>
+        <div class="row up"><div class="k">الحالة</div><div class="v">«زهقانة»</div><div class="k" style="margin-top:8px">التشخيص</div><div class="v">مشكلة مزمنة في الناس اللي حواليكي، مش فيكي</div><div class="k" style="margin-top:8px">العلاج</div><div class="v">تقليل الجرعة، وزيادة المسافة</div></div>
+        <div class="row up"><div class="k">الحالة</div><div class="v">«مش عارفة أنام»</div><div class="k" style="margin-top:8px">التشخيص</div><div class="v">دماغك شغالة أوفر تايم، ومش بتاخد إجازة</div><div class="k" style="margin-top:8px">العلاج</div><div class="v">ورقة وقلم قبل النوم، وسيبيها تكتب</div></div>
+        <div class="row up"><div class="k">الحالة</div><div class="v">«دموعي بتيجي من غير سبب»</div><div class="k" style="margin-top:8px">التشخيص</div><div class="v">قلبك بيغسل نفسه، وده شغل نضيف</div><div class="k" style="margin-top:8px">العلاج</div><div class="v">سيبيها تنزل، وبعدين اغسلي وشك وكمّلي</div></div>
+      </div>
+    </div>
 
-  <section class="block reveal center">
-    <span class="label">كل مرة تدوسي</span>
-    <h2 class="title" style="font-size:clamp(28px,8vw,38px)">حاجة صغيرة</h2>
-    <p class="sub">مفيش ترتيب ولا صح وغلط. دوسي زي ما تحبي.</p>
-    <div style="margin-top:26px"><button class="btn" id="btn" type="button">دوسي هنا</button></div>
-    <div class="msg-card"><p class="msg" id="msg" aria-live="polite">لسه بدري… دوسي.</p></div>
-    <p class="count" id="count"></p>
-  </section>
+    <hr class="hair">
 
-  <footer class="reveal">
-    <p class="sign">من مروان</p>
-    <p class="sign-sub">وبس كده</p>
-    <button class="egg" id="egg" type="button">متضغطيش</button>
-  </footer>
-</div>
-<div class="egg-pop" id="eggPop" aria-hidden="true"><span>ميتشيين امك</span></div>
+    <div class="block reveal">
+      <span class="label up">الأعراض الجانبية</span>
+      <h2 class="title up" style="--d:.06s">خدي بالك</h2>
+      <p class="sub up" style="--d:.12s">الدوا بتاع العيادة ليه أعراض جانبية، كلها خطيرة:</p>
+      <div class="rows" style="margin-top:16px">
+        <div class="row up"><div class="v">ضحك مفاجئ في أوضاع مش مناسبة</div></div>
+        <div class="row up"><div class="v">رغبة غير مبررة في أكل حلو بعد العشا</div></div>
+        <div class="row up"><div class="v">إحساس غريب إنك هتبقي دكتورة كبيرة</div></div>
+        <div class="row up"><div class="v">نوم عميق لدرجة إن حد يفتقدك</div></div>
+        <div class="row up"><div class="v">ابتسامة من غير سبب واضح للعيان</div></div>
+        <div class="row up"><div class="v">إنك تقولي «هعدي» وتصدقي نفسك</div></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <span class="label up">المواعيد</span>
+      <div class="card up" style="--d:.06s">
+        <h3>مواعيد العيادة</h3>
+        <p>السبت للخميس: من بعد ما تصحي لحد ما تزهقي.<br>الجمعة: راحة إجبارية، والدكتورة مش مسؤولة.<br>الطوارئ: مفتوحة دايمًا، حتى لو الدكتورة نفسها تعبانة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ٥ · التقييمات -->
+<section class="sec" id="s-reviews" data-name="التقييمات">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">تقييمات المرضى</p>
+      <h2 class="up">قالوا إيه<br>عن العيادة</h2>
+      <p class="lede up" style="--d:.1s">آراء حقيقية ١٠٠٪. كلها من ناس موجودين، ومش موجودين.</p>
+    </div>
+
+    <div class="block reveal">
+      <div class="rating up">
+        <div class="big">٤.٩</div>
+        <div>
+          <div class="stars-row" id="starsRow" data-egg="review">★★★★★</div>
+          <div class="meta">من ١٢٨ تقييم · أعلى تقييم في المنطقة · المنطقة كلها عيادة واحدة</div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px">
+        <div class="review up"><div class="stars">★★★★★</div><p>جيت بدوخة مشيت بدوخة أحسن.</p><div class="who"><span>مريضة رقم ٧</span><span>مريض دائم</span></div></div>
+        <div class="review up"><div class="stars">★★★★★</div><p>الدكتورة قالت لي هتعدي، وأنا مصدقتها. عدّت.</p><div class="who"><span>واحدة صحيت كويسة</span><span>مريض دائم</span></div></div>
+        <div class="review up"><div class="stars">★★★★★</div><p>استنيت ساعتين في الانتظار، بس الكلام كان يستاهل.</p><div class="who"><span>مريض كان تعبان</span><span>مريض دائم</span></div></div>
+        <div class="review up"><div class="stars">★★★★★</div><p>خدت روشتة ضحك، جربتها، نفعت. مش عارفة إزاي.</p><div class="who"><span>أم لطفلين</span><span>مريض دائم</span></div></div>
+        <div class="review up"><div class="stars">★★☆☆☆</div><p>الانتظار طويل، والدكتورة بتضحك كتير. بس أنا كمان ضحكت.</p><div class="who"><span>مريض مش راضي</span><span>زيارة واحدة</span></div></div>
+        <div class="review up"><div class="stars">★★★★★</div><p>أحسن عيادة في المنطقة. مفيش عيادة تانية أصلاً.</p><div class="who"><span>واحدة جاية من بعيد</span><span>مريض دائم</span></div></div>
+        <div class="review up"><div class="stars">★★★★★</div><p>قالت لي اقفل الموبايل. قفلته. ذاكرت. مش مصدق.</p><div class="who"><span>مريض بيذاكر</span><span>مريض دائم</span></div></div>
+        <div class="review up"><div class="stars">★★★★★</div><p>أنا جاي من ٣ سنين، وبقيت أحسن، ومش عارف ده الطب ولا الضحك.</p><div class="who"><span>حالة مزمنة</span><span>مريض دائم</span></div></div>
+        <div class="review up"><div class="stars">★★★★★</div><p>مش فاكر حاجة من الزيارة غير إني كنت مبسوط.</p><div class="who"><span>مريض مجهول</span><span>مريض دائم</span></div></div>
+        <div class="review up"><div class="stars">★★★★★</div><p>جيت أزورها، خرجت وأنا شايلة روشتة وضحكة.</p><div class="who"><span>واحدة صاحبة الدكتورة</span><span>مريض دائم</span></div></div>
+        <div class="review up"><div class="stars">★★★★☆</div><p>الكشف سريع، لكن الكلام خد ساعة. مرضيتش أقاطعه.</p><div class="who"><span>مريض مستعجل</span><span>زيارة واحدة</span></div></div>
+        <div class="review up"><div class="stars">★★★★★</div><p>سألت ٤٠ سؤال، وجاوبت على ٤١.</p><div class="who"><span>مريض بيسأل كتير</span><span>مريض دائم</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ٦ · الامتحان -->
+<section class="sec" id="s-quiz" data-name="الامتحان">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">امتحان الطب</p>
+      <h2 class="up">امتحان سريع<br><span class="egg-tap" data-egg="exam">٤ أسئلة</span></h2>
+      <p class="lede up" style="--d:.1s">مفيش إجابة غلط. فيه إجابات بتقول حاجة عنك أكتر من غيرها.</p>
+    </div>
+
+    <div class="block reveal" id="quiz">
+      <div class="q up" data-q="1">
+        <h3>١. أول حاجة بتعمليها لما حد يقولك «أنا تعبان»؟</h3>
+        <button class="opt" data-p="a">بسأله فين، وبسمعه</button>
+        <button class="opt" data-p="b">بقوله «هتعدي» وأنا ضاحكة</button>
+        <button class="opt" data-p="c">بكتبله كل اللي قاله</button>
+        <button class="opt" data-p="d">بعمله شاي وأنا بفكر</button>
+      </div>
+      <div class="q up" data-q="2">
+        <h3>٢. لما الدنيا بتضغط عليكي؟</h3>
+        <button class="opt" data-p="a">بسمع لحد ما أفضى</button>
+        <button class="opt" data-p="b">بضحك وأنا مش مبسوطة</button>
+        <button class="opt" data-p="c">بعمل لستة وأبدأ</button>
+        <button class="opt" data-p="d">بنام، وبعدين أشوف</button>
+      </div>
+      <div class="q up" data-q="3">
+        <h3>٣. أهم حاجة في الطب؟</h3>
+        <button class="opt" data-p="a">القلب</button>
+        <button class="opt" data-p="b">الضحكة</button>
+        <button class="opt" data-p="c">الورقة</button>
+        <button class="opt" data-p="d">القهوة</button>
+      </div>
+      <div class="q up" data-q="4">
+        <h3>٤. أكتر حاجة بتخوّف الدكتورة ملك؟</h3>
+        <button class="opt" data-p="a">المرضى اللي بيسكتوا</button>
+        <button class="opt" data-p="b">الامتحان اللي لسه</button>
+        <button class="opt" data-p="c">الأبر</button>
+        <button class="opt" data-p="d">الصبح</button>
+      </div>
+      <div class="result" id="result">
+        <h3 id="resTitle">—</h3>
+        <p id="resText">—</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ٧ · الأوسمة -->
+<section class="sec" id="s-awards" data-name="الأوسمة">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">شهادات وأوسمة</p>
+      <h2 class="up">حاجات<br>مستحقة</h2>
+      <p class="lede up" style="--d:.1s">كل حاجة هنا مستحقة من زمان، ومحدش منحها لك غير نفسك.</p>
+    </div>
+
+    <div class="block reveal">
+      <span class="label up">الشهادة الكبيرة</span>
+      <div class="cert up" style="--d:.08s">
+        <div class="cert-inner">
+          <p class="cert-top">كلية الطب · جامعة الحياة</p>
+          <p class="cert-title">شهادة تخرّج</p>
+          <p class="cert-body">تشهد الكلية أن السيدة</p>
+          <p class="cert-name">ملك</p>
+          <p class="cert-body">قد أتمّت دراسة الطب بصبر ومذاكرة وقهوة كتير،<br>وصارت <strong style="color:#f0d6a8">دكتورة</strong>.</p>
+          <div class="cert-foot">
+            <span class="cert-date">التاريخ: قريب جدًا</span>
+            <span class="seal-wrap"><span class="seal egg-tap" data-egg="cert" data-hint="block">★</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="center"><a class="dl" href="malak-diploma.png" download="شهادة-ملك.png">حمّلي الشهادة كصورة ↓</a></div>
+    </div>
+
+    <hr class="hair">
+
+    <div class="block reveal">
+      <span class="label up">الأوسمة</span>
+      <h2 class="title up" style="--d:.06s">دول كمان</h2>
+      <div style="margin-top:16px">
+        <div class="medal up"><div class="ico">♥</div><div><strong>وسام القلب الطيب</strong><span>اتمنح لك عن جدارة، ومن غير ترشيح</span></div></div>
+        <div class="medal up"><div class="ico">☺</div><div><strong>دبلومة الضحك</strong><span>تخصص: إنك تضحكي على هزار مش مضحك</span></div></div>
+        <div class="medal up"><div class="ico">✎</div><div><strong>شهادة تقدير</strong><span>في إنك بتكملي حتى لو النتيجة مش مضمونة</span></div></div>
+        <div class="medal up"><div class="ico">★</div><div><strong>كأس أفضل دكتورة</strong><span>في الشارع. الشارع كله متفق</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ٨ · أسباب -->
+<section class="sec" id="s-reasons" data-name="أسباب">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">أسباب إنك عظيمة</p>
+      <h2 class="up">لستة<br>مش مجاملة</h2>
+      <p class="lede up" style="--d:.1s">مفيش كلام تحفيزي هنا. دي حاجات حقيقية، وبعضها هزار، وكلها صح.</p>
+    </div>
+
+    <div class="block reveal">
+      <div class="reason up"><div class="n">١</div><div class="t">بتضحكي على هزار مش مضحك، وده كرم أخلاق مش سذاجة.</div></div>
+      <div class="reason up"><div class="n">٢</div><div class="t">بتذاكري وإنتِ تعبانة، ومحدش شايف ده غيرك.</div></div>
+      <div class="reason up"><div class="n">٣</div><div class="t">بتفتكري تفاصيل محدش فاكرها، وبتفرحي الناس بيها.</div></div>
+      <div class="reason up"><div class="n">٤</div><div class="t">بتعملي نفسك مش مهتمة، وإنتِ مهتمة جدًا.</div></div>
+      <div class="reason up"><div class="n">٥</div><div class="t">بتعتذري لما تغلطي، وده حاجة ناس كتير مش بتعملها.</div></div>
+      <div class="reason up"><div class="n">٦</div><div class="t">بتسألي على حد لسه بيسأل عليكي.</div></div>
+      <div class="reason up"><div class="n">٧</div><div class="t">ضحكتك بتبان من بعيد، وبعديها بيبان اليوم أحسن.</div></div>
+      <div class="reason up"><div class="n">٨</div><div class="t">بتسمعي لحد ما يخلص، من غير ما تقاطعيه.</div></div>
+      <div class="reason up"><div class="n">٩</div><div class="t">بتعملي حاجة واحدة كويسة كل يوم، ومحدش بيعدّها غيرك.</div></div>
+      <div class="reason up"><div class="n">١٠</div><div class="t">بتكملي حتى لو النتيجة مش مضمونة، وده أصعب حاجة في الدنيا.</div></div>
+      <div class="reason up"><div class="n">١١</div><div class="t">بتقولي «معلش» للناس أكتر من حقهم، وبعدين تزعلي من نفسك.</div></div>
+      <div class="reason up"><div class="n">١٢</div><div class="t">بتعملي الشاي أحسن من أي حد في البيت.</div></div>
+      <div class="reason up"><div class="n">١٣</div><div class="t">بتفضلي تحكي مع حد تعبان على إنك تنامي.</div></div>
+      <div class="reason up"><div class="n">١٤</div><div class="t">بتضحكي بصوت عالي في مكان ساكت، ومش بتعتذري.</div></div>
+      <div class="reason up"><div class="n">١٥</div><div class="t">بتقرري تغيري حاجة، وبتبدأي فعلاً.</div></div>
+      <div class="reason up"><div class="n">١٦</div><div class="t">بتفتحي الكتاب وإنتِ مصدقة إنك هتخلصيه.</div></div>
+      <div class="reason up"><div class="n">١٧</div><div class="t">بتفهمي المذاكرة وإنتِ مش في المزاج، وده مش سهل.</div></div>
+      <div class="reason up"><div class="n">١٨</div><div class="t">بتخافي على اللي بتحبيهم أكتر من نفسك، وده بيبان.</div></div>
+      <div class="hidden-rows" id="moreReasons">
+        <div class="reason"><div class="n">١٩</div><div class="t">بتضحكي على نفسك لما تغلطي، وده أرقى أنواع السخرية.</div></div>
+        <div class="reason"><div class="n">٢٠</div><div class="t">بتعملي لكل حاجة خطة، وبعدين تعملي حاجة تانية خالص.</div></div>
+        <div class="reason"><div class="n">٢١</div><div class="t">بتفتكري أسماء الناس اللي شفتيهم مرة واحدة.</div></div>
+        <div class="reason"><div class="n">٢٢</div><div class="t">بتقولي الحقيقة حتى لو مش مريحة، وبعدين تحاولي تلطفيها.</div></div>
+        <div class="reason"><div class="n">٢٣</div><div class="t">بتعملي الشغل اللي محدش شايفه، وده اللي بيفرق.</div></div>
+        <div class="reason"><div class="n">٢٤</div><div class="t">بتدخلي أي مكان وتخليه أرحم.</div></div>
+        <div class="reason"><div class="n">٢٥</div><div class="t">بتفضلي حد على نفسك في الأكل، وبتقولي مش جعانة.</div></div>
+        <div class="reason"><div class="n">٢٦</div><div class="t">بتصحي بدري عشان حد، مش عشان نفسك.</div></div>
+        <div class="reason"><div class="n">٢٧</div><div class="t">بتفتحي الباب لحد يزعقلك، وبعدين تسألي عليه.</div></div>
+        <div class="reason"><div class="n">٢٨</div><div class="t">بتضحكي على المواقف الوحشة بعد سنين، ومش بتنسيها.</div></div>
+        <div class="reason"><div class="n">٢٩</div><div class="t">بتعملي نفسك قوية قدام الكل، وده تعب حقيقي.</div></div>
+        <div class="reason"><div class="n">٣٠</div><div class="t">بتصدقي إنك هتبقي دكتورة، وأنا كمان.</div></div>
+        <div class="reason"><div class="n">٣١</div><div class="t">بتكملي في الطريق حتى لما محدش يشجعك.</div></div>
+        <div class="reason egg-tap" data-egg="reason" data-hint="block"><div class="n">٣٢</div><div class="t">وأهم سبب: إنك إنتِ. والباقي تفاصيل.</div></div>
+      </div>
+      <div class="center" style="margin-top:22px"><button class="btn" id="moreBtn" type="button">لسه فيه تاني</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ٩ · ١٩٥٠ -->
+<section class="sec" id="s-1950" data-name="١٩٥٠">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">سكة كوميدية</p>
+      <h2 class="up">لو كنتِ دكتورة<br>في ١٩٥٠</h2>
+      <p class="lede up" style="--d:.1s">جريدة العيادة، عدد خاص، صادر قبل ما الدكتورة تتولد.</p>
+    </div>
+
+    <div class="block reveal">
+      <div class="paper up">
+        <div class="masthead">
+          <h2>جريدة العيادة</h2>
+          <div class="d">العدد الأول · ١٩٥٠ · الثمن: ضحكة</div>
+        </div>
+        <h3>أول ست تفتح عيادة في الشارع… والشارع كله واقف في الصف</h3>
+        <p>قال شهود عيان إن الدكتورة ملك فتحت عيادة صغيرة في آخر الشارع، وإن الصف وصل لحد الفرن. واحد من الواقفين قال: «أنا مش تعبان، أنا جاي أسمع الكلام الحلو».</p>
+        <div class="col">
+          <h3>العلاج الجديد: شاي وكلام</h3>
+          <p>الدكتورة أكدت إن أغلب الحالات بتحتاج كوباية شاي ونص ساعة كلام، وإن الدوا الحقيقي إن حد يسمعك من غير ما يقاطعك.</p>
+        </div>
+        <div class="col">
+          <h3>قرار إداري: ممنوع الدخول على اللي زعلانين</h3>
+          <p>قالت الدكتورة: «مفيش حد بيزعل في عيادتي. لو دخلت زعلانة، هتخرج مش زعلانة، ومش عارفة إزاي».</p>
+        </div>
+        <div class="col">
+          <h3>خبر عاجل</h3>
+          <p>وصلتنا أنباء إن الدكتورة لسه بتذاكر، وإن الجريدة دي طلعت قبل موعدها بحوالي ٧٥ سنة. الخبر مؤكد.</p>
+        </div>
+        <div class="ad egg-tap" data-egg="news">إعلان: نبحث عن مريض واحد بس مش راضي، عشان نطمن إن العيادة طبيعية.</div>
+        <div class="cap">عدد خاص · مفيش دكتور حقيقي اتصاب في تحرير هذا العدد</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ١٠ · الرحلة -->
+<section class="sec" id="s-journey" data-name="الرحلة">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">الرحلة</p>
+      <h2 class="up">من أول يوم<br>لحد الدكتوراه</h2>
+      <p class="lede up" style="--d:.1s">خط زمني، نصه حصل، ونصه جاي. كله ليكي.</p>
+    </div>
+
+    <div class="block reveal">
+      <div class="tl up">
+        <div class="item"><div class="yr">٢٠٠٩</div><div class="tx">وصلت الدنيا وقلبتها<small>من أول يوم، ومحدش عارف يظبطها.</small></div></div>
+        <div class="item"><div class="yr">٢٠١٥</div><div class="tx">أول مرة حد قالها «دكتورة»<small>وهي لسه صغيرة، ووافقت على طول.</small></div></div>
+        <div class="item"><div class="yr">٢٠١٩</div><div class="tx">قررت تبقى دكتورة بجد<small>القرار اللي فضل ثابت، والباقي اتغير.</small></div></div>
+        <div class="item"><div class="yr">٢٠٢٦</div><div class="tx">الثانوية والقهوة<small>دلوقتي. أهم سنة، وأصعب سنة، وهي فيها.</small></div></div>
+        <div class="item"><div class="yr">٢٠٢٧</div><div class="tx">كلية الطب<small>اليوم اللي هيبقى بداية كل حاجة.</small></div></div>
+        <div class="item"><div class="yr">٢٠٢٨</div><div class="tx">أول امتحان صعب<small>وعدّى، زي كل حاجة قبله.</small></div></div>
+        <div class="item egg-tap" data-egg="tl"><div class="yr">٢٠٣٣</div><div class="tx">التخرج<small>الشهادة اللي فوق، بقت حقيقية.</small></div></div>
+        <div class="item"><div class="yr">٢٠٣٥</div><div class="tx">أول مريض يقول «شكرًا يا دكتورة»<small>والكلمة دي هتفضل معاها العمر كله.</small></div></div>
+        <div class="item"><div class="yr">٢٠٤٠</div><div class="tx">مستشفى باسمها<small>مش بعيد. إنتِ ماشية ناحيته من ٢٠١٩.</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ١١ · الرسالة -->
+<section class="sec" id="s-letter" data-name="الرسالة">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">رسالة</p>
+      <h2 class="up">بجدية<br>شوية</h2>
+      <p class="lede up" style="--d:.1s">كل اللي فات هزار. الجزء ده مش هزار.</p>
+    </div>
+
+    <div class="block reveal">
+      <div class="letter up">
+        <p>ملك،</p>
+        <p>الموقع ده كله هزار، وروشتات مضحكة، وشهادات مش حقيقية. بس فيه حاجة واحدة حقيقية: إن حد شافك وإنتِ تعبانة، وقرر يعمل حاجة بدل ما يقول «هتعدي».</p>
+        <p>إنتِ أقوى من اللي حصل. مش لأني بقول كده، لأن ده اللي شفته.</p>
+        <p class="ph">— المساحة دي لكلام مروان، هتتكتب هنا —</p>
+        <p class="sig egg-tap" data-egg="hand">من مروان</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ١٢ · آخر حاجة -->
+<section class="sec-final" id="s-final" data-name="آخر حاجة">
+  <div class="shot" id="shot"><img src="malak-med-wide.png" alt=""></div>
+  <div class="words" id="words">
+    <p>قبل ما تدخلي من الباب ده، افتكري إن في ناس فخورة بيكي من غير ما توصلي لحاجة.</p>
+    <p class="second egg-tap" data-egg="whisper" data-hint="whisper">إنتِ كفاية.</p>
+  </div>
+</section>
+
+</main>
+
+<div class="egg-layer" id="eggLayer" aria-hidden="true"></div>
+
 <script>window.MALAK_MESSAGES = ["إنتِ أقوى من اللي حصل، حتى لو مش حاسة بكده دلوقتي.", "لو حد ضايقك، ابعتيلي. مش هعمل حاجة، بس هزعل معاكي.", "دكتورة؟ أنا شايفها قدامي خلاص.", "إنتِ بتدرسي طب عشان تعالجي الناس. أنا عندي دور برد وبتكلم.", "مش لازم تكوني كويسة كل يوم. عادي خالص.", "الشهادة في السكة، والتوقيع بتاعي هيتعلم.", "ضحكتك أحلى من كل اللي حصل.", "لو الدنيا سألت عنك، قوليلها مشغولة.", "حلمك مش أكبر منك. إنتِ قدّه.", "ضحكتك بتظبط يومي. ده مش كلام حلو، ده حقيقة علمية.", "إنتِ مش اللي حصل لك. إنتِ اللي جاي.", "أنا فخور بيكي ومش محتاج سبب، ومتسألنيش تاني.", "لو الدنيا تعبتك، ارتاحي. مش هتسيبك.", "الامتحان الجاي هتجيبيه. لو مجبتيهوش، أنا اللي هزعل مش إنتِ.", "أول يوم ليكي في الكلية، هفضل فاكره.", "لو نسي حد إنك قد إيه قوية، أنا هفكّره.", "إنتِ بتعملي حاجة أصعب من إنك تكوني مبسوطة: إنتِ بتبني حد.", "أنا مش عارف إيه اللي جاي، بس أنا عارف إنك هتبقي فيه.", "خدي وقتك. محدش هنا بيعدّ.", "إنتِ الوحيدة اللي بتضحكي على هزار وحش وبعدين بتعملي نفسك زعلانة.", "فيه حد بيفتكرك دلوقتي، من غير مناسبة.", "أنا معاكي، ومش محتاج مناسبة.", "كل مرة تدوسي، أنا بضحك. مش عارف ليه بصراحة.", "بطلي تفكري إنك لوحدك. مش لوحدك."];</script>
+<script>window.MALAK_QUIZ_RESULTS = {"a": ["دكتورة القلب", "بتسمعي أكتر من ما بتتكلمي، وده أنفع حاجة في الطب وفي الحياة. الناس هتحبك، والمرضى هيثقوا فيكي."], "b": ["دكتورة الضحك", "علاجك الأساسي الضحكة، وبتوزعيها ببلاش. نص اللي هيدخلوا العيادة هيدخلوا عشانك، والباقي عشان يتعالج."], "c": ["دكتورة الورقة", "منظمة، بتكتبي كل حاجة، وبتخططي لكل حاجة. الامتحانات هتخاف منك، ومش هتخافي منها."], "d": ["دكتورة القهوة", "بتشتغلي على البن، وبتخلصي شغل تلاتة. القهوة هتبقى مكتوبة في السيرة الذاتية كخبرة."]};</script>
 <script src="app.js"></script>
 </body>
 </html>
