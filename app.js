@@ -1,7 +1,7 @@
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* starfield */
+  /* ---------- starfield ---------- */
   var cv = document.getElementById('stars');
   if (cv && !reduce){
     var ctx = cv.getContext('2d'), stars = [], W = 0, H = 0, DPR = 1, sy = 0, t = 0;
@@ -45,25 +45,47 @@
     requestAnimationFrame(draw);
   }
 
-  /* full nav: make sure every page is reachable */
-  var navIn = document.querySelector('.nav-in');
-  if (navIn && !navIn.querySelector('a[href="last.html"]')){
-    var lastLink = document.createElement('a');
-    lastLink.href = 'last.html';
-    lastLink.textContent = 'آخر حاجة';
-    navIn.appendChild(lastLink);
-  }
-
-  /* reveal */
+  /* ---------- reveal ---------- */
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce){
     var io = new IntersectionObserver(function(es){
       es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, {threshold:.1, rootMargin:'0px 0px -5% 0px'});
+    }, {threshold:.05, rootMargin:'0px 0px -6% 0px'});
     items.forEach(function(el){ io.observe(el); });
   } else { items.forEach(function(el){ el.classList.add('in'); }); }
 
-  /* prescription typing */
+  /* ---------- progress + section rail ---------- */
+  var secs = Array.prototype.slice.call(document.querySelectorAll('[data-name]'));
+  var barFill = document.getElementById('barFill');
+  var rail = document.getElementById('rail');
+  var dots = [];
+  if (rail){
+    secs.forEach(function(sec, i){
+      var d = document.createElement('i');
+      d.title = sec.getAttribute('data-name');
+      d.addEventListener('click', function(){
+        sec.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+      });
+      rail.appendChild(d); dots.push(d);
+    });
+  }
+  function onScroll(){
+    var y = window.scrollY || 0;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (barFill) barFill.style.width = (max > 0 ? Math.min(100, y/max*100) : 0) + '%';
+    if (!dots.length) return;
+    var mid = y + window.innerHeight * .42, best = 0;
+    for (var i=0;i<secs.length;i++){
+      var top = secs[i].offsetTop;
+      if (top <= mid) best = i;
+    }
+    dots.forEach(function(d,i){ d.classList.toggle('on', i === best); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ---------- prescription typing ---------- */
   var rows = document.getElementById('rxRows');
   if (rows){
     var lines = Array.prototype.slice.call(rows.querySelectorAll('.rx-line'));
@@ -102,12 +124,12 @@
     else if ('IntersectionObserver' in window){
       var io2 = new IntersectionObserver(function(es){
         es.forEach(function(e){ if (e.isIntersecting){ run(); io2.disconnect(); } });
-      }, {threshold:.2});
+      }, {threshold:.15});
       io2.observe(rows);
     } else { run(); }
   }
 
-  /* press messages */
+  /* ---------- press messages ---------- */
   var messages = window.MALAK_MESSAGES || [];
   var btn = document.getElementById('btn'), msgEl = document.getElementById('msg'), countEl = document.getElementById('count');
   if (btn && msgEl && messages.length){
@@ -151,13 +173,13 @@
       msgEl.classList.add('out');
       setTimeout(function(){ msgEl.textContent = messages[nextIndex()]; msgEl.classList.remove('out'); }, 210);
       seen++;
-      countEl.textContent = seen===1?'مرة واحدة':(seen===2?'مرتين':seen+' مرات');
+      if (countEl) countEl.textContent = seen===1?'مرة واحدة':(seen===2?'مرتين':seen+' مرات');
       burst();
       btn.classList.remove('jiggle'); void btn.offsetWidth; btn.classList.add('jiggle');
     });
   }
 
-  /* reasons: show more */
+  /* ---------- reasons: show more ---------- */
   var moreBtn = document.getElementById('moreBtn');
   if (moreBtn){
     moreBtn.addEventListener('click', function(){
@@ -166,7 +188,7 @@
     });
   }
 
-  /* quiz */
+  /* ---------- quiz ---------- */
   var quiz = document.getElementById('quiz');
   if (quiz){
     var qs = Array.prototype.slice.call(quiz.querySelectorAll('.q'));
@@ -183,21 +205,127 @@
         Object.keys(picks).forEach(function(k){ tally[picks[k]] = (tally[picks[k]]||0)+1; });
         var best = Object.keys(tally).sort(function(a,b){ return tally[b]-tally[a]; })[0];
         var res = document.getElementById('result');
-        var data = (window.MALAK_QUIZ_RESULTS || {})[best] || {t:'إنتِ دكتورة', d:'وبس كده.'};
-        document.getElementById('resTitle').textContent = data.t;
-        document.getElementById('resText').textContent = data.d;
+        var data = (window.MALAK_QUIZ_RESULTS || {})[best] || ['إنتِ دكتورة','وبس كده.'];
+        document.getElementById('resTitle').textContent = data[0];
+        document.getElementById('resText').textContent = data[1];
         res.classList.add('show');
         res.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
       }
     });
   }
 
-  /* easter egg */
-  var egg = document.getElementById('egg'), eggPop = document.getElementById('eggPop');
-  if (egg && eggPop){
-    egg.addEventListener('click', function(){
-      eggPop.classList.remove('on'); void eggPop.offsetWidth; eggPop.classList.add('on');
-      if (navigator.vibrate){ try { navigator.vibrate(35); } catch(e){} }
-    });
+  /* ---------- final section ---------- */
+  var shot = document.getElementById('shot'), words = document.getElementById('words');
+  if (shot && words){
+    if (reduce){ shot.classList.add('in'); words.classList.add('in'); }
+    else if ('IntersectionObserver' in window){
+      var io3 = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if (e.isIntersecting){ shot.classList.add('in'); io3.disconnect(); } });
+      }, {threshold:.2});
+      io3.observe(shot);
+      var io4 = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if (e.isIntersecting){ words.classList.add('in'); io4.disconnect(); } });
+      }, {threshold:.25});
+      io4.observe(words);
+    } else { shot.classList.add('in'); words.classList.add('in'); }
   }
+
+  /* ---------- hints next to every hidden tap ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-egg]'), function(el){
+    var mode = el.getAttribute('data-hint') || 'inline';
+    if (mode === 'none') return;
+    var h = document.createElement('span');
+    var cls = 'hint';
+    if (mode === 'block') cls += ' hint-block';
+    if (mode === 'whisper') cls += ' hint-block hint-whisper';
+    if (mode === 'orn') cls += ' hint-block hint-center';
+    h.className = cls;
+    h.textContent = el.getAttribute('data-hint-text') || 'دوسي هنا';
+    if (mode === 'orn'){
+      var orn = el.closest('.orn') || el;
+      orn.parentNode.insertBefore(h, orn.nextSibling);
+    } else {
+      el.parentNode.insertBefore(h, el.nextSibling);
+    }
+  });
+
+  /* ---------- the hidden thing ---------- */
+  var layer = document.getElementById('eggLayer');
+  var P = 'ميتشيين امك';
+
+  function sparks(n){
+    var out = '';
+    for (var i=0;i<n;i++){
+      out += '<i style="--x:'+(Math.random()*96+2).toFixed(1)+'%;--y:'+(Math.random()*96+2).toFixed(1)+
+             '%;--dl:'+(Math.random()*1.1).toFixed(2)+'s;--sz:'+(2+Math.random()*4).toFixed(1)+'px"></i>';
+    }
+    return out;
+  }
+
+  var EGGS = {
+    star: function(){
+      return '<div class="eg eg-star">'+sparks(22)+'<b>'+P+'</b><span class="cap">اسم النجمة اللي فوق · مسجل عندنا من ٢٠٠٩</span></div>';
+    },
+    gold: function(){
+      return '<div class="eg eg-gold"><b>'+P+'</b><span class="cap">حلمك، برضه</span></div>';
+    },
+    chat: function(){
+      return '<div class="eg eg-chat"><div class="bub">'+P+
+        '<span class="meta2">تم الإرسال · ٢:١١ ص ✓✓</span></div></div>';
+    },
+    rx: function(){
+      return '<div class="eg eg-rx"><div class="paper2"><p class="rp">Rp/</p><p class="line">'+P+'</p>'+
+        '<span class="dose">الجرعة: مرة واحدة في اليوم، وبلاش تزيدي</span>'+
+        '<div class="foot"><span>عيادة د. ملك</span><span>ممنوع الصرف بدون ضحكة</span></div></div></div>';
+    },
+    review: function(){
+      return '<div class="eg eg-review"><div class="card2"><div class="st">★★★★★</div><p>'+P+'</p>'+
+        '<div class="who2"><span>مريض رقم ٤٢</span><span>مريض دائم</span></div></div></div>';
+    },
+    exam: function(){
+      return '<div class="eg eg-exam"><div class="stamp2"><div><b>'+P+'</b><small>الدرجة النهائية · ٢٠/٢٠</small></div></div></div>';
+    },
+    cert: function(){
+      return '<div class="eg eg-cert"><div class="frame"><div class="in"><p class="k">وسام استثنائي</p>'+
+        '<p class="t">'+P+'</p><span class="s">★</span></div></div></div>';
+    },
+    reason: function(){
+      return '<div class="eg eg-reason"><div class="row2"><div class="n2">٣٣</div><div class="t2">'+P+
+        '<span class="tag">سبب إضافي، اتضاف دلوقتي</span></div></div></div>';
+    },
+    news: function(){
+      return '<div class="eg eg-news"><div class="paper3"><div class="mast">جريدة العيادة · عدد خاص</div>'+
+        '<h3 class="hl">'+P+'</h3><p class="sub2">الخبر مؤكد · مفيش تفاصيل، ومحدش هيسأل</p></div></div>';
+    },
+    tl: function(){
+      return '<div class="eg eg-tl"><div class="it2"><div class="y2">؟؟؟؟</div><div class="t3">'+P+'</div></div></div>';
+    },
+    hand: function(){
+      return '<div class="eg eg-hand"><div class="note">ملحوظة: '+P+'<small>مش هتتكتب في الشهادة، متقلقيش</small></div></div>';
+    },
+    whisper: function(){
+      return '<div class="eg eg-whisper"><div class="w">'+P+'</div></div>';
+    }
+  };
+
+  var timer1 = null, timer2 = null;
+  function fire(kind){
+    if (!layer) return;
+    var make = EGGS[kind] || EGGS.star;
+    clearTimeout(timer1); clearTimeout(timer2);
+    layer.innerHTML = make();
+    var node = layer.firstChild;
+    void node.offsetWidth;
+    node.classList.add('on');
+    if (navigator.vibrate){ try { navigator.vibrate(35); } catch(e){} }
+    timer1 = setTimeout(function(){ node.classList.add('out'); }, 2400);
+    timer2 = setTimeout(function(){ layer.innerHTML = ''; }, 2950);
+  }
+
+  document.addEventListener('click', function(ev){
+    var t = ev.target.closest('[data-egg]');
+    if (!t) return;
+    if (ev.target.closest('#btn')) return;
+    fire(t.getAttribute('data-egg'));
+  });
 })();
